@@ -1,89 +1,169 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Finding the balance between product and engineering.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap">
-    <link rel="alternate" type="application/rss+xml" title="ZhangYvJing Archive RSS" href="/blog/rss.xml">
-    <link rel="icon" href="./assets/favicon.png" type="image/png">
-    <link rel="stylesheet" href="./style.css?v=20260908b">
-    <title>ZhangYvJing</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Vist — zhangyvjing.com" />
+    <title>Vist — zhangyvjing.com</title>
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <div class="shell">
-      <nav class="site-nav" aria-label="Site navigation">
+    <canvas id="mist-canvas" aria-hidden="true"></canvas>
+    <canvas id="webgl-stage" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="shell header-inner">
         <a class="brand" href="/">
-          <span class="signal"></span>
-          <span>ZhangYvJing</span>
+          <span class="serif">Vist</span>
         </a>
-        <div class="nav-links">
-          <a href="mailto:zhangyvjing@outlook.com">Contact</a>
-          <a href="/blog/">Blog</a>
-          <a href="https://github.com/Vist233">GitHub</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/" aria-current="page">Index</a>
           <a href="/works/">Works</a>
-        </div>
-      </nav>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/Vist233" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
 
-      <main class="hero">
-        <section class="hero-title">
-          <div>
-            <h1 class="hero-heading">
-              <span>AI</span>
-              <span class="hollow">Product</span>
-              <span>Engineering</span>
-            </h1>
+    <main id="app" class="app-root shell fade-in"></main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner mono">
+        <span>zhangyvjing.com</span>
+        <span class="footer-links">
+          <a href="/blog/rss.xml">RSS</a>
+          <span>/</span>
+          <a href="mailto:zhangyvjing@outlook.com">Email</a>
+          <span>/</span>
+          <a href="https://github.com/Vist233" target="_blank" rel="noreferrer">GitHub</a>
+          <span>/</span>
+          <a href="https://x.com/zhangyvjing233" target="_blank" rel="noreferrer">X</a>
+        </span>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { SELECTED_WORKS, RECENT_POSTS } from "/assets/site/data.js";
+      import { WebGLStage, MistAtmosphere } from "/assets/site/webgl-stage.js";
+
+      const mist = new MistAtmosphere(document.getElementById("mist-canvas"));
+      mist.setMode("mist");
+      const stage = new WebGLStage(document.getElementById("webgl-stage"), SELECTED_WORKS);
+
+      const first = SELECTED_WORKS[0];
+      const appEl = document.getElementById("app");
+
+      function buildCopy(w) {
+        return `
+          <span class="stage-tag mono">${w.no} · ${w.groupLabel} · ${w.year}</span>
+          <h2 class="stage-title">${w.title}</h2>
+          <p class="stage-one">${w.oneLiner}</p>
+          <div class="link-row mono">
+            ${w.links
+              .map((l) =>
+                l.external
+                  ? `<a class="text-link" href="${l.href}" target="_blank" rel="noreferrer">${l.label}</a>`
+                  : `<a class="text-link" href="${l.href}">${l.label}</a>`
+              )
+              .join("")}
           </div>
-          <div class="statement statement-grid">
-            <span>00</span>
-            <p>Working to balance product and engineering.</p>
+        `;
+      }
+
+      appEl.innerHTML = `
+        <section style="padding-top:34px;">
+          <div class="section-head mono">
+            <span>WORKS</span>
+            <a href="/works/">ALL (${String(SELECTED_WORKS.length).padStart(2, "0")}) →</a>
+          </div>
+
+          <div class="stage">
+            <div>
+              <div class="webgl-slot" id="home-slot" title="Scroll or click to switch">
+                <img class="slot-img" id="home-slot-img" src="${first.image}" alt="${first.title}" />
+              </div>
+              <div class="stage-nav mono">
+                <div class="index-strip">
+                  ${SELECTED_WORKS.map(
+                    (w, i) => `<button class="index-btn ${i === 0 ? "is-active" : ""}" data-idx="${i}" type="button">${w.no}</button>`
+                  ).join("")}
+                </div>
+                <span id="stage-group">${first.groupLabel}</span>
+              </div>
+            </div>
+
+            <div class="stage-copy" id="stage-copy">
+              ${buildCopy(first)}
+            </div>
           </div>
         </section>
 
-        <section class="field" aria-label="Personal design field">
-          <div class="field-surface" aria-hidden="true">
-            <div class="field-panel field-panel-a"></div>
-            <div class="field-panel field-panel-b"></div>
-            <div class="field-grid"></div>
+        <section>
+          <div class="section-head mono">
+            <span>WRITING</span>
+            <a href="/blog/">ALL (${String(RECENT_POSTS.length).padStart(2, "0")}) →</a>
           </div>
-          <div class="field-header">
-            <span class="signal"></span>
-            <span class="field-label">Personal system / balance / low noise</span>
-          </div>
+          <ol class="list">
+            ${RECENT_POSTS.map(
+              (p) => `
+              <li class="list-row">
+                <span class="list-no mono">${p.no}</span>
+                <a class="list-title" href="${p.href}">${p.title}</a>
+                <time class="list-date mono" datetime="${p.date}">${p.date}</time>
+              </li>
+            `
+            ).join("")}
+          </ol>
         </section>
-      </main>
+      `;
 
-      <section class="home-directions" aria-label="Primary directions">
-        <a href="https://github.com/Vist233">
-          <span>01</span>
-          <strong>GitHub</strong>
-          <small>Repositories and open-source work.</small>
-        </a>
-        <a href="https://x.com/zhangyvjing233" target="_blank" rel="noopener">
-          <span>02</span>
-          <strong>X</strong>
-          <small>@zhangyvjing233</small>
-        </a>
-        <a href="/works/">
-          <span>03</span>
-          <strong>Works</strong>
-          <small>Selected works, open-source, and research.</small>
-        </a>
-        <a href="/blog/">
-          <span>04</span>
-          <strong>Blog Archive</strong>
-          <small>Notes and articles.</small>
-        </a>
-        <a href="mailto:zhangyvjing@outlook.com">
-          <span>05</span>
-          <strong>Contact</strong>
-          <small>zhangyvjing@outlook.com</small>
-        </a>
-      </section>
+      const slotEl = document.getElementById("home-slot");
+      const slotImg = document.getElementById("home-slot-img");
+      const copyEl = document.getElementById("stage-copy");
+      const groupEl = document.getElementById("stage-group");
+      const btns = Array.from(document.querySelectorAll(".index-btn"));
+      const plane = stage.registerPlane(slotEl, first.id);
 
+      let idx = 0;
+      let lastWheel = 0;
 
-    </div>
+      function select(next) {
+        const target = (next + SELECTED_WORKS.length) % SELECTED_WORKS.length;
+        if (target === idx) return;
+        idx = target;
+        const w = SELECTED_WORKS[idx];
+        btns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+        copyEl.innerHTML = buildCopy(w);
+        groupEl.textContent = w.groupLabel;
+        slotImg.src = w.image;
+        slotImg.alt = w.title;
+        stage.transitionPlane(plane, w.id);
+      }
+
+      btns.forEach((b) => b.addEventListener("click", () => select(Number(b.dataset.idx))));
+      slotEl.addEventListener("click", () => select(idx + 1));
+
+      slotEl.addEventListener(
+        "wheel",
+        (e) => {
+          if (Math.abs(e.deltaY) < 18) return;
+          const down = e.deltaY > 0;
+          if ((down && idx === SELECTED_WORKS.length - 1) || (!down && idx === 0)) return;
+          e.preventDefault();
+          const now = performance.now();
+          if (now - lastWheel < 460) return;
+          lastWheel = now;
+          select(down ? idx + 1 : idx - 1);
+        },
+        { passive: false }
+      );
+    </script>
   </body>
 </html>
