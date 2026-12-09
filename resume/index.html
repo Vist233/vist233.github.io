@@ -434,7 +434,7 @@
             <li><strong>缓存亲和与容灾</strong>：以声明式 Profile 屏蔽多 Provider 差异，Rendezvous Hashing 将缓存命中率提至 80.1%；结合 TTFB 前无缝切换与半开探测，双通道故障切换成功率 100%。</li>
             <li><strong>分布式计费与背压</strong>：基于 Redis 实现跨实例限流与按 Key 公平排队；以 PG 托管租约替代行锁扣费（58.9 万并发零超支），并基于 Go 调度延迟触发背压，洪峰有效吞吐提升 20x。</li>
             <li><strong>形式化验证与容灾压测</strong>：穷举资金协议 5,900 万执行序、47 项变异全检出，混沌压测零竞态；上游限流洪峰下以 0.2 ms 快拒平稳承接 5.6 万次 503 零 OOM。</li>
-            <li><strong>项目业绩与生产运行</strong>：2c2g 生产实例（常驻 37 MB）服务 8 个独立账号 / 17 个 API Key / 7,021 个会话，承载 12.5 万真实请求 / 4.89 亿 Token 零超支；生产网关开销 p50 0.20 ms，支持 <code>SIGHUP</code> 热更新。</li>
+            <li><strong>项目业绩与生产运行</strong>：2c2g 生产实例（常驻 37 MB）服务数百人，承载 12.5 万真实请求 / 4.89 亿 Token 零超支；生产网关开销 p50 0.20 ms，支持 <code>SIGHUP</code> 热更新。</li>
           </ul>
         </article>
 
