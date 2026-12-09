@@ -117,25 +117,6 @@
       border-color: var(--ink);
     }
 
-    .print-btn {
-      appearance: none;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line-strong);
-      border-radius: 4px;
-      padding: 5px 11px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .print-btn:hover {
-      color: var(--ink);
-      border-color: var(--ink);
-      background-color: var(--mist-surface);
-    }
-
     /* Sections */
     main {
       display: flex;
@@ -293,8 +274,57 @@
 
     /* Responsive */
     @media (max-width: 600px) {
+      html {
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
       body {
-        padding: 24px 16px 48px;
+        padding: 24px 16px 56px;
+      }
+
+      .topbar {
+        margin-bottom: 20px;
+      }
+
+      .identity h1 {
+        font-size: 2.2rem;
+      }
+
+      .identity .subtitle {
+        font-size: 0.98rem;
+      }
+
+      .meta-row {
+        gap: 4px 14px;
+        font-size: 0.84rem;
+      }
+
+      main {
+        gap: 28px;
+        margin-top: 26px;
+      }
+
+      section {
+        gap: 14px;
+      }
+
+      .section-title {
+        font-size: 1.2rem;
+      }
+
+      .entry-name {
+        font-size: 1.06rem;
+      }
+
+      .bullets {
+        padding-left: 1.1rem;
+        gap: 7px;
+      }
+
+      .bullets li {
+        overflow-wrap: break-word;
+        word-break: break-word;
       }
     }
 
@@ -369,7 +399,6 @@
   <div class="page">
     <nav class="topbar" aria-label="Breadcrumb">
       <a href="/">← ZhangYvJing</a>
-      <button class="print-btn" type="button" onclick="window.print()">打印 / 导出 PDF</button>
     </nav>
 
     <header>
