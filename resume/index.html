@@ -12,11 +12,12 @@
       --white: #fbfbf9;
       --mist-surface: #f4f5f2;
       --ink: #191c1a;
-      --muted: #666c68;
-      --quiet: #9aa09c;
+      --muted: #5e6460;
+      --quiet: #848a86;
       --line: rgba(25, 28, 26, 0.09);
       --line-strong: rgba(25, 28, 26, 0.24);
-      --font-serif: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-serif: var(--font-display);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -54,7 +55,7 @@
       align-items: center;
       margin-bottom: 32px;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       color: var(--quiet);
     }
 
@@ -82,11 +83,11 @@
 
     .identity h1 {
       margin: 0;
-      font-family: var(--font-serif);
-      font-size: 2.8rem;
-      font-weight: 500;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 400;
       letter-spacing: -0.015em;
-      line-height: 1.12;
+      line-height: 1.08;
     }
 
     .identity .subtitle {
@@ -101,7 +102,7 @@
       gap: 8px 20px;
       margin-top: 10px;
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--quiet);
     }
 
@@ -135,10 +136,10 @@
       margin: 0;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--line);
-      font-family: var(--font-serif);
-      font-size: 1.32rem;
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       color: var(--ink);
       display: flex;
       justify-content: space-between;
@@ -147,7 +148,7 @@
 
     .section-title .en {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
       font-weight: 400;
       color: var(--quiet);
       letter-spacing: 0.06em;
@@ -427,12 +428,13 @@
             </div>
             <span class="entry-time">2026.08 – 2026.12</span>
           </div>
-          <p class="entry-summary">面向高并发 Agent 与多租户场景的 OpenAI 兼容网关，提供统一模型接入、计费与容灾服务。</p>
+          <p class="entry-summary">面向高并发 Agent 与多租户场景的 OpenAI 兼容网关，为实验室及社区用户提供统一模型接入、计费与容灾服务。</p>
           <ul class="bullets">
             <li><strong>低开销字节路径</strong>：以手写单次扫描与字节拼接替代 <code>json.Unmarshal</code>，解析提速 6.9x、内存降 48x；自身延迟 p50 0.09 ms，4 vCPU 稳定承载 6,000 QPS 流式转发。</li>
             <li><strong>缓存亲和与容灾</strong>：以声明式 Profile 屏蔽多 Provider 差异，Rendezvous Hashing 将缓存命中率提至 80.1%；结合 TTFB 前无缝切换与半开探测，双通道故障切换成功率 100%。</li>
             <li><strong>分布式计费与背压</strong>：基于 Redis 实现跨实例限流与按 Key 公平排队；以 PG 托管租约替代行锁扣费（58.9 万并发零超支），并基于 Go 调度延迟触发背压，洪峰有效吞吐提升 20x。</li>
-            <li><strong>形式化验证与线上实测</strong>：穷举资金协议 5,900 万执行序、47 项变异全检出，混沌压测零竞态；2c2g 生产实例（常驻 37 MB）承载 12.5 万真实请求 / 4.89 亿 Token 零超支，支持 <code>SIGHUP</code> 热更新。</li>
+            <li><strong>形式化验证与容灾压测</strong>：穷举资金协议 5,900 万执行序、47 项变异全检出，混沌压测零竞态；上游限流洪峰下以 0.2 ms 快拒平稳承接 5.6 万次 503 零 OOM。</li>
+            <li><strong>项目业绩与生产运行</strong>：2c2g 生产实例（常驻 37 MB）服务 8 个独立账号 / 17 个 API Key / 7,021 个会话，承载 12.5 万真实请求 / 4.89 亿 Token 零超支；生产网关开销 p50 0.20 ms，支持 <code>SIGHUP</code> 热更新。</li>
           </ul>
         </article>
 
@@ -449,6 +451,7 @@
             <li><strong>无状态执行内核（Harness）</strong>：解耦模型调用、工具执行与持久化存储；支持插件扩展、目标完成度自检、会话分叉与断点恢复。</li>
             <li><strong>长上下文管理</strong>：实现追加式 Log、Compaction、重试与重放机制；累计承载 26.4 亿 Token，支撑 18.67 h 无人值守端到端长跑（缓存命中率 99.1%），关键 Spec 始终保留。</li>
             <li><strong>双层安全审核（AutoReview）</strong>：采用规则前置 + 独立模型双层 fail-closed 审核，1.88 万次审核中 33.4% 由规则 0 ms 决出，实质拦截 255 次高危与越权操作，已知误拦仅 0.27%。</li>
+            <li><strong>Sakura Code</strong>：终端 Coding Agent，DS4.1Flash 在 Terminal-Bench 2.1 Pass@1 取得 86.36%，超越 Codex 及 Pi。</li>
             <li><strong>多 Agent 并行探索</strong>：16-Agent 对照中系统负载降半、首评耗时降 44%；基于历史轨迹的定向探索使 Token 消耗降 57%（保留 98.7% 最优分）；累计 360+ Agent-h（峰值 100 并发）零崩溃。</li>
           </ul>
         </article>
@@ -459,22 +462,6 @@
           <span>实习经历</span>
           <span class="en">Experience</span>
         </h2>
-
-        <article class="entry">
-          <div class="entry-head">
-            <div class="entry-title-group">
-              <h3 class="entry-name">某数据智能公司</h3>
-              <span class="entry-role">Agent 研发实习生</span>
-            </div>
-            <span class="entry-time">2026.03 – 2026.05</span>
-          </div>
-          <p class="entry-summary">围绕数据源发现服务，负责 MCP 接入、Skill 工程化、轨迹评测调优及多 Agent 自动化协作维护。</p>
-          <ul class="bullets">
-            <li><strong>MCP 轨迹分析与评测调优</strong>：基于 Langfuse 线上调用轨迹精简工具参数与调用链路，在真实查询集上将任务完成率提升 30.8%，平均工具调用次数由 10.0 降至 2.85。</li>
-            <li><strong>Skill 接入封装</strong>：将注册激活、Bearer 鉴权与 MCP 配置封装为标准化 Skill，支持凭据复用，并通过主文档与按需加载的 Reference 规范接入与失败降级。</li>
-            <li><strong>可信数据源采集与维护</strong>：编排多 Agent 自动化采集与核验流水线（URL 去重、网页重抓与独立提取），结合 Issue / PR / CI 闭环降低虚假来源与摘要失真。</li>
-          </ul>
-        </article>
 
         <article class="entry">
           <div class="entry-head">
@@ -490,6 +477,22 @@
             <li><strong>混合检索与按需加载</strong>：采用 BM25 + Embedding 融合召回兼顾术语精确匹配与语义检索；设计「索引→摘要→原文」分层展开与 <code>source_id</code> 回查，兼顾上下文开销、溯源与权限隔离。</li>
             <li><strong>VLM 文档标注流水线</strong>：设计双阶段 VLM 医疗标注流水线，支持断点续传、并发调度与结构化校验，300 页 PDF 标注压至 40 s 内，吞吐提升 4.8x。</li>
             <li><strong>异步后端优化</strong>：为现场问答聚合服务引入消息队列解耦提交与处理，结合记忆机制完成去重与热度排序，端到端耗时降低 87%。</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title-group">
+              <h3 class="entry-name">某数据智能公司</h3>
+              <span class="entry-role">Agent 研发实习生</span>
+            </div>
+            <span class="entry-time">2026.03 – 2026.05</span>
+          </div>
+          <p class="entry-summary">围绕数据源发现服务，负责 MCP 接入、Skill 工程化、轨迹评测调优及多 Agent 自动化协作维护。</p>
+          <ul class="bullets">
+            <li><strong>MCP 轨迹分析与评测调优</strong>：基于 Langfuse 线上调用轨迹精简工具参数与调用链路，在真实查询集上将任务完成率提升 30.8%，平均工具调用次数由 10.0 降至 2.85。</li>
+            <li><strong>Skill 接入封装</strong>：将注册激活、Bearer 鉴权与 MCP 配置封装为标准化 Skill，支持凭据复用，并通过主文档与按需加载的 Reference 规范接入与失败降级。</li>
+            <li><strong>可信数据源采集与维护</strong>：编排多 Agent 自动化采集与核验流水线（URL 去重、网页重抓与独立提取），结合 Issue / PR / CI 闭环降低虚假来源与摘要失真。</li>
           </ul>
         </article>
       </section>

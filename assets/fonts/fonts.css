@@ -45,3 +45,33 @@
   font-display: swap;
   src: url('/assets/fonts/jetbrains-mono-400-normal.woff2') format('woff2');
 }
+
+/* ==========================================================================
+   ZhangYvJing — Single Source of Truth Design Tokens & Bilingual Typography
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --white: #fbfbf9;
+  --surface: #f4f5f2;
+  --mist-surface: #f4f5f2;
+  --ink: #191c1a;
+  --muted: #5e6460;
+  --quiet: #848a86;
+  --line: rgba(25, 28, 26, 0.09);
+  --line-strong: rgba(25, 28, 26, 0.24);
+
+  --max: 1080px;
+  --read-max: 740px;
+
+  /* 3-role bilingual typography system:
+     1. --font-display: English brand & page display titles only
+     2. --font-sans: Unified UI, lists, Chinese headings, prose & resume
+     3. --font-mono: Code, dates, indices & subtle metadata */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-serif: var(--font-display);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-reading: var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
