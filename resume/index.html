@@ -6,7 +6,7 @@
   <meta name="description" content="ZhangYvJing — Resume (Agent Infra / AI Backend / Agent Engineering)" />
   <title>ZhangYvJing — Resume</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261210" />
   <style>
     :root {
       --white: #fbfbf9;
@@ -448,7 +448,7 @@
           </div>
           <p class="entry-summary">面向可定制、长程运行及并行探索场景的 Agent 基础框架，提供 SDK、终端 Coding Agent 与多 Agent 任务优化系统。</p>
           <ul class="bullets">
-            <li><strong>无状态执行内核（Harness）</strong>：解耦模型调用、工具执行与持久化存储；支持插件扩展、目标完成度自检、会话分叉与断点恢复。</li>
+            <li><strong>无状态执行内核（Harness）</strong>：解耦模型、工具与存储，支持插件扩展、目标自检、会话分叉与断点恢复。</li>
             <li><strong>长上下文管理</strong>：实现追加式 Log、Compaction、重试与重放机制；累计承载 26.4 亿 Token，支撑 18.67 h 无人值守端到端长跑（缓存命中率 99.1%），关键 Spec 始终保留。</li>
             <li><strong>双层安全审核（AutoReview）</strong>：采用规则前置 + 独立模型双层 fail-closed 审核，1.88 万次审核中 33.4% 由规则 0 ms 决出，实质拦截 255 次高危与越权操作，已知误拦仅 0.27%。</li>
             <li><strong>Sakura Code</strong>：终端 Coding Agent，DS4.1Flash 在 Terminal-Bench 2.1 Pass@1 取得 86.36%，超越 Codex 及 Pi。</li>
@@ -476,7 +476,7 @@
             <li><strong>Agent Harness 与上下文压缩</strong>：将知识、检索与业务能力封装为按需展开的 Toolkits；改造 Compaction 保留 Goal、状态与引用锚点，关键事实召回提升 13.1%。</li>
             <li><strong>混合检索与按需加载</strong>：采用 BM25 + Embedding 融合召回兼顾术语精确匹配与语义检索；设计「索引→摘要→原文」分层展开与 <code>source_id</code> 回查，兼顾上下文开销、溯源与权限隔离。</li>
             <li><strong>VLM 文档标注流水线</strong>：设计双阶段 VLM 医疗标注流水线，支持断点续传、并发调度与结构化校验，300 页 PDF 标注压至 40 s 内，吞吐提升 4.8x。</li>
-            <li><strong>异步后端优化</strong>：为现场问答聚合服务引入消息队列解耦提交与处理，结合记忆机制完成去重与热度排序，端到端耗时降低 87%。</li>
+            <li><strong>异步后端优化</strong>：引入消息队列解耦问答聚合提交与处理，结合记忆完成去重与热度排序，耗时降 87%。</li>
           </ul>
         </article>
 
