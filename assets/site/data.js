@@ -64,19 +64,6 @@ export const SELECTED_WORKS = [
     ],
     image: "/assets/covers/cutpage-cover.png",
   },
-  {
-    id: "nokey",
-    no: "06",
-    groupLabel: "NOW",
-    title: "NoKey",
-    year: "2026",
-    oneLiner: "Free AI in one HTML file with search, code execution, and zero API keys.",
-    links: [
-      { label: "Site ↗", href: "https://nokey.zhangyvjing.com/", external: true },
-      { label: "GitHub ↗", href: "https://github.com/Vist233/nokey", external: true },
-    ],
-    image: "/assets/covers/nokey-cover.png",
-  },
 ];
 
 export const LIVE_SERVICES = [
@@ -84,6 +71,11 @@ export const LIVE_SERVICES = [
     host: "tmpmail.zhangyvjing.com",
     href: "https://tmpmail.zhangyvjing.com",
     note: "Temp Mail",
+  },
+  {
+    host: "nokey.zhangyvjing.com",
+    href: "https://nokey.zhangyvjing.com",
+    note: "NoKey",
   },
 ];
 
