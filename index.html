@@ -6,8 +6,8 @@
     <meta name="description" content="ZhangYvJing" />
     <title>ZhangYvJing</title>
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
-    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261210" />
-    <link rel="stylesheet" href="/style.css?v=20261210" />
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261226" />
+    <link rel="stylesheet" href="/style.css?v=20261226" />
   </head>
   <body>
     <canvas id="mist-canvas" aria-hidden="true"></canvas>
@@ -126,6 +126,14 @@
       const btns = Array.from(document.querySelectorAll(".index-btn"));
       const plane = stage.registerPlane(slotEl, first.id);
 
+      // Eagerly preload all cover images so rapid switching never aborts in-flight loads
+      const preloaded = SELECTED_WORKS.map((w) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = w.image;
+        return img;
+      });
+
       let idx = 0;
       let lastWheel = 0;
 
@@ -137,7 +145,7 @@
         btns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
         copyEl.innerHTML = buildCopy(w);
         groupEl.textContent = w.groupLabel;
-        slotImg.src = w.image;
+        slotImg.src = preloaded[idx].src;
         slotImg.alt = w.title;
         stage.transitionPlane(plane, w.id);
       }

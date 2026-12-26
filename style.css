@@ -105,8 +105,10 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 22px 0;
-  background: linear-gradient(180deg, rgba(251, 251, 249, 0.88) 0%, rgba(251, 251, 249, 0) 100%);
+  padding: 20px 0;
+  background: rgba(251, 251, 249, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .header-inner {
@@ -120,6 +122,8 @@ a {
   display: inline-flex;
   align-items: baseline;
   gap: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand .serif {
@@ -142,6 +146,7 @@ a {
   color: var(--muted);
   position: relative;
   padding-bottom: 3px;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -505,10 +510,20 @@ a {
 }
 
 @media (max-width: 560px) {
+  .shell {
+    width: min(100% - 32px, var(--max));
+  }
+  .header-inner {
+    gap: 12px;
+  }
+  .brand .serif {
+    font-size: 1.45rem;
+  }
   .domain {
     display: none;
   }
   .site-nav {
-    gap: 16px;
+    gap: 14px;
+    font-size: 0.875rem;
   }
 }
