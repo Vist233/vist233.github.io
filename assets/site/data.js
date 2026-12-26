@@ -38,6 +38,45 @@ export const SELECTED_WORKS = [
     ],
     image: "/assets/covers/shopvalidator-cover.png",
   },
+  {
+    id: "tiny-zh-tts",
+    no: "04",
+    groupLabel: "NOW",
+    title: "TinyZhTTS",
+    year: "2026",
+    oneLiner: "Sub-1 MB open-source offline Mandarin speech synthesis in pure JavaScript.",
+    links: [
+      { label: "Site ↗", href: "https://tts.zhangyvjing.com/", external: true },
+      { label: "GitHub ↗", href: "https://github.com/Vist233/tiny-zh-tts", external: true },
+    ],
+    image: "/assets/covers/tiny-zh-tts-cover.png",
+  },
+  {
+    id: "cutpage",
+    no: "05",
+    groupLabel: "NOW",
+    title: "CutPage",
+    year: "2026",
+    oneLiner: "Single-file local video editor built for human-and-AI collaboration.",
+    links: [
+      { label: "Site ↗", href: "https://cutpage.zhangyvjing.com/", external: true },
+      { label: "GitHub ↗", href: "https://github.com/Vist233/cutpage", external: true },
+    ],
+    image: "/assets/covers/cutpage-cover.png",
+  },
+  {
+    id: "nokey",
+    no: "06",
+    groupLabel: "NOW",
+    title: "NoKey",
+    year: "2026",
+    oneLiner: "Free AI in one HTML file with search, code execution, and zero API keys.",
+    links: [
+      { label: "Site ↗", href: "https://nokey.zhangyvjing.com/", external: true },
+      { label: "GitHub ↗", href: "https://github.com/Vist233/nokey", external: true },
+    ],
+    image: "/assets/covers/nokey-cover.png",
+  },
 ];
 
 export const LIVE_SERVICES = [
