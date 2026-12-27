@@ -99,13 +99,15 @@
           <ol class="list" style="padding-bottom:0;">
             ${LIVE_SERVICES.map(
               (s, i) => `
-              <li class="list-row">
-                <span class="list-no mono">${String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <a class="list-title mono" style="font-size:0.94rem;" href="${s.href}" target="_blank" rel="noreferrer">${s.host} ↗</a>
-                  <p class="service-desc">${s.oneLiner}</p>
-                </div>
-                <span class="list-date">${s.note}</span>
+              <li>
+                <a class="list-row" href="${s.href}" target="_blank" rel="noreferrer">
+                  <span class="list-no mono">${String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <span class="list-title mono" style="font-size:0.94rem;">${s.host} ↗</span>
+                    <p class="service-desc">${s.oneLiner}</p>
+                  </div>
+                  <span class="list-date">${s.note}</span>
+                </a>
               </li>
             `
             ).join("")}
