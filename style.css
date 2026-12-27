@@ -469,6 +469,13 @@ a {
   font-size: 0.94rem;
 }
 
+.service-desc {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
 /* Footer */
 .site-footer {
   position: relative;
@@ -479,7 +486,7 @@ a {
 
 .footer-inner {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   font-size: 0.8125rem;
   color: var(--quiet);

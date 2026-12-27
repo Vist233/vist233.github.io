@@ -6,8 +6,8 @@
     <meta name="description" content="Works — ZhangYvJing" />
     <title>Works — ZhangYvJing</title>
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
-    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261226" />
-    <link rel="stylesheet" href="/style.css?v=20261226" />
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261227" />
+    <link rel="stylesheet" href="/style.css?v=20261227" />
   </head>
   <body>
     <canvas id="mist-canvas" aria-hidden="true"></canvas>
@@ -31,7 +31,6 @@
 
     <footer class="site-footer">
       <div class="shell footer-inner mono">
-        <span>ZhangYvJing</span>
         <span class="footer-links">
           <a href="/blog/rss.xml">RSS</a>
           <span>/</span>
@@ -45,7 +44,7 @@
     </footer>
 
     <script type="module">
-      import { SELECTED_WORKS, LIVE_SERVICES } from "/assets/site/data.js?v=20261227b";
+      import { SELECTED_WORKS, LIVE_SERVICES } from "/assets/site/data.js?v=20261227c";
       import { WebGLStage, MistAtmosphere } from "/assets/site/webgl-stage.js?v=20261226";
 
       const mist = new MistAtmosphere(document.getElementById("mist-canvas"));
@@ -102,7 +101,10 @@
               (s, i) => `
               <li class="list-row">
                 <span class="list-no mono">${String(i + 1).padStart(2, "0")}</span>
-                <a class="list-title mono" style="font-size:0.94rem;" href="${s.href}" target="_blank" rel="noreferrer">${s.host} ↗</a>
+                <div>
+                  <a class="list-title mono" style="font-size:0.94rem;" href="${s.href}" target="_blank" rel="noreferrer">${s.host} ↗</a>
+                  <p class="service-desc">${s.oneLiner}</p>
+                </div>
                 <span class="list-date">${s.note}</span>
               </li>
             `

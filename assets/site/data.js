@@ -34,7 +34,6 @@ export const SELECTED_WORKS = [
     oneLiner: "Factual verification tool for dining decisions.",
     links: [
       { label: "Site ↗", href: "https://shopvalidator.zhangyvjing.com", external: true },
-      { label: "Demo ↗", href: "https://demo.shopvalidator.zhangyvjing.com", external: true },
       { label: "GitHub ↗", href: "https://github.com/Vist233/ShopValidator", external: true },
     ],
     image: "/assets/covers/shopvalidator-cover.png",
@@ -72,11 +71,13 @@ export const LIVE_SERVICES = [
     host: "tmpmail.zhangyvjing.com",
     href: "https://tmpmail.zhangyvjing.com",
     note: "Temp Mail",
+    oneLiner: "Disposable inbox on Cloudflare Workers for quick sign-ups and testing.",
   },
   {
     host: "nokey.zhangyvjing.com",
     href: "https://nokey.zhangyvjing.com",
     note: "NoKey",
+    oneLiner: "Free AI in one HTML file with search, code execution, and zero API keys.",
   },
 ];
 
