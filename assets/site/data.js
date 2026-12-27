@@ -44,7 +44,7 @@ export const SELECTED_WORKS = [
     id: "infinity",
     no: "04",
     groupLabel: "NOW",
-    title: "Infinity Agents",
+    title: "InfinityAgents",
     year: "2025–2026",
     oneLiner: "Parallel coding agents for long-horizon tasks.",
     links: [
