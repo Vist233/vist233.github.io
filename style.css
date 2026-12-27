@@ -282,6 +282,18 @@ a {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.stage-copy.is-fading {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-copy {
+    transition: none;
+  }
 }
 
 .stage-tag {

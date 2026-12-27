@@ -6,8 +6,8 @@
     <meta name="description" content="ZhangYvJing" />
     <title>ZhangYvJing</title>
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
-    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261227" />
-    <link rel="stylesheet" href="/style.css?v=20261227" />
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261227j" />
+    <link rel="stylesheet" href="/style.css?v=20261227j" />
   </head>
   <body>
     <canvas id="mist-canvas" aria-hidden="true"></canvas>
@@ -135,6 +135,8 @@
 
       let idx = 0;
       let lastWheel = 0;
+      let fadeTimer = null;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function select(next) {
         const target = (next + SELECTED_WORKS.length) % SELECTED_WORKS.length;
@@ -142,11 +144,21 @@
         idx = target;
         const w = SELECTED_WORKS[idx];
         btns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
-        copyEl.innerHTML = buildCopy(w);
         groupEl.textContent = w.groupLabel;
         slotImg.src = preloaded[idx].src;
         slotImg.alt = w.title;
         stage.transitionPlane(plane, w.id);
+
+        if (fadeTimer) clearTimeout(fadeTimer);
+        if (reducedMotion) {
+          copyEl.innerHTML = buildCopy(w);
+          return;
+        }
+        copyEl.classList.add("is-fading");
+        fadeTimer = setTimeout(() => {
+          copyEl.innerHTML = buildCopy(w);
+          requestAnimationFrame(() => copyEl.classList.remove("is-fading"));
+        }, 140);
       }
 
       btns.forEach((b) => b.addEventListener("click", () => { select(Number(b.dataset.idx)); resetAuto(); }));
@@ -170,7 +182,6 @@
 
       // Gentle 5s auto-advance; pauses while hovering stage or when tab is hidden
       const stageEl = document.querySelector(".stage");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let paused = false;
       let autoTimer = null;
 
