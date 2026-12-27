@@ -1,7 +1,34 @@
 export const SELECTED_WORKS = [
   {
-    id: "sakura",
+    id: "cutpage",
     no: "01",
+    groupLabel: "NOW",
+    title: "CutPage",
+    year: "2026",
+    oneLiner: "Single-file local video editor with AI.",
+    links: [
+      { label: "Site ↗", href: "https://cutpage.zhangyvjing.com/", external: true },
+      { label: "GitHub ↗", href: "https://github.com/Vist233/cutpage", external: true },
+    ],
+    image: "/assets/covers/cutpage-cover.png",
+  },
+  {
+    id: "tiny-zh-tts",
+    no: "02",
+    groupLabel: "NOW",
+    title: "TinyZhTTS",
+    year: "2026",
+    oneLiner: "Sub-1 MB offline Mandarin TTS in pure JS.",
+    links: [
+      { label: "Site ↗", href: "https://tts.zhangyvjing.com/", external: true },
+      { label: "GitHub ↗", href: "https://github.com/Vist233/tiny-zh-tts", external: true },
+      { label: "Hugging Face ↗", href: "https://huggingface.co/zhangyvjing/tiny-zh-tts", external: true },
+    ],
+    image: "/assets/covers/tiny-zh-tts-cover.png",
+  },
+  {
+    id: "sakura",
+    no: "03",
     groupLabel: "NOW",
     title: "Sakura",
     year: "2026",
@@ -15,7 +42,7 @@ export const SELECTED_WORKS = [
   },
   {
     id: "infinity",
-    no: "02",
+    no: "04",
     groupLabel: "NOW",
     title: "Infinity Agents",
     year: "2025–2026",
@@ -28,43 +55,16 @@ export const SELECTED_WORKS = [
   },
   {
     id: "shopvalidator",
-    no: "03",
+    no: "05",
     groupLabel: "PREVIOUS",
     title: "ShopValidator",
     year: "2025",
     oneLiner: "Factual verification tool for dining decisions.",
     links: [
-      { label: "Site ↗", href: "https://shopvalidator.zhangyvjing.com", external: true },
+      { label: "Site ↗", href: "https://shopvalidator.zhangyvjing.com/", external: true },
       { label: "GitHub ↗", href: "https://github.com/Vist233/ShopValidator", external: true },
     ],
     image: "/assets/covers/shopvalidator-cover.png",
-  },
-  {
-    id: "tiny-zh-tts",
-    no: "04",
-    groupLabel: "NOW",
-    title: "TinyZhTTS",
-    year: "2026",
-    oneLiner: "Sub-1 MB offline Mandarin TTS in pure JS.",
-    links: [
-      { label: "Site ↗", href: "https://tts.zhangyvjing.com/", external: true },
-      { label: "GitHub ↗", href: "https://github.com/Vist233/tiny-zh-tts", external: true },
-      { label: "Hugging Face ↗", href: "https://huggingface.co/zhangyvjing/tiny-zh-tts", external: true },
-    ],
-    image: "/assets/covers/tiny-zh-tts-cover.png",
-  },
-  {
-    id: "cutpage",
-    no: "05",
-    groupLabel: "NOW",
-    title: "CutPage",
-    year: "2026",
-    oneLiner: "Single-file local video editor with AI.",
-    links: [
-      { label: "Site ↗", href: "https://cutpage.zhangyvjing.com/", external: true },
-      { label: "GitHub ↗", href: "https://github.com/Vist233/cutpage", external: true },
-    ],
-    image: "/assets/covers/cutpage-cover.png",
   },
 ];
 
