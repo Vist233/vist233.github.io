@@ -19,7 +19,7 @@ export const SELECTED_WORKS = [
     groupLabel: "NOW",
     title: "Infinity Agents",
     year: "2025–2026",
-    oneLiner: "Long-horizon scientific task execution and artifact chains.",
+    oneLiner: "Parallel coding agents for long-horizon tasks.",
     links: [
       { label: "GitHub ↗", href: "https://github.com/Vist233/infinity_Agents", external: true },
     ],
@@ -44,7 +44,7 @@ export const SELECTED_WORKS = [
     groupLabel: "NOW",
     title: "TinyZhTTS",
     year: "2026",
-    oneLiner: "Sub-1 MB open-source offline Mandarin speech synthesis in pure JavaScript.",
+    oneLiner: "Sub-1 MB offline Mandarin TTS in pure JS.",
     links: [
       { label: "Site ↗", href: "https://tts.zhangyvjing.com/", external: true },
       { label: "GitHub ↗", href: "https://github.com/Vist233/tiny-zh-tts", external: true },
@@ -57,7 +57,7 @@ export const SELECTED_WORKS = [
     groupLabel: "NOW",
     title: "CutPage",
     year: "2026",
-    oneLiner: "Single-file local video editor built for human-and-AI collaboration.",
+    oneLiner: "Single-file local video editor with AI.",
     links: [
       { label: "Site ↗", href: "https://cutpage.zhangyvjing.com/", external: true },
       { label: "GitHub ↗", href: "https://github.com/Vist233/cutpage", external: true },
