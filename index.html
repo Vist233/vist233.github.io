@@ -44,8 +44,8 @@
     </footer>
 
     <script type="module">
-      import { SELECTED_WORKS, RECENT_POSTS } from "/assets/site/data.js?v=20261227h";
-      import { WebGLStage, MistAtmosphere } from "/assets/site/webgl-stage.js?v=20261226";
+      import { SELECTED_WORKS, RECENT_POSTS } from "/assets/site/data.js?v=20261227i";
+      import { WebGLStage, MistAtmosphere } from "/assets/site/webgl-stage.js?v=20261227i";
 
       const mist = new MistAtmosphere(document.getElementById("mist-canvas"));
       mist.setMode("mist");
@@ -149,23 +149,43 @@
         stage.transitionPlane(plane, w.id);
       }
 
-      btns.forEach((b) => b.addEventListener("click", () => select(Number(b.dataset.idx))));
-      slotEl.addEventListener("click", () => select(idx + 1));
+      btns.forEach((b) => b.addEventListener("click", () => { select(Number(b.dataset.idx)); resetAuto(); }));
+      slotEl.addEventListener("click", () => { select(idx + 1); resetAuto(); });
 
       slotEl.addEventListener(
         "wheel",
         (e) => {
-          if (Math.abs(e.deltaY) < 18) return;
+          if (Math.abs(e.deltaY) < 6) return;
           const down = e.deltaY > 0;
           if ((down && idx === SELECTED_WORKS.length - 1) || (!down && idx === 0)) return;
           e.preventDefault();
           const now = performance.now();
-          if (now - lastWheel < 460) return;
+          if (now - lastWheel < 220) return;
           lastWheel = now;
           select(down ? idx + 1 : idx - 1);
+          resetAuto();
         },
         { passive: false }
       );
+
+      // Gentle 5s auto-advance; pauses while hovering stage or when tab is hidden
+      const stageEl = document.querySelector(".stage");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let paused = false;
+      let autoTimer = null;
+
+      function resetAuto() {
+        if (autoTimer) clearInterval(autoTimer);
+        if (reducedMotion) return;
+        autoTimer = setInterval(() => {
+          if (!paused && !document.hidden) select(idx + 1);
+        }, 5000);
+      }
+
+      stageEl.addEventListener("pointerenter", () => { paused = true; });
+      stageEl.addEventListener("pointerleave", () => { paused = false; });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) resetAuto(); });
+      resetAuto();
     </script>
   </body>
 </html>

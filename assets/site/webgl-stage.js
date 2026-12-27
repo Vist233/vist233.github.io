@@ -506,7 +506,7 @@ export class WebGLStage {
       plane.hover += (plane.targetHover - plane.hover) * 0.1;
 
       if (plane.transitioning) {
-        plane.mix += this.reducedMotion ? 1 : 0.055;
+        plane.mix += this.reducedMotion ? 1 : 0.14;
         if (plane.mix >= 1) {
           plane.mix = 0;
           plane.currentId = plane.nextId;
