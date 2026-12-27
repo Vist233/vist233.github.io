@@ -168,20 +168,17 @@
         "wheel",
         (e) => {
           if (Math.abs(e.deltaY) < 6) return;
-          const down = e.deltaY > 0;
-          if ((down && idx === SELECTED_WORKS.length - 1) || (!down && idx === 0)) return;
           e.preventDefault();
           const now = performance.now();
           if (now - lastWheel < 220) return;
           lastWheel = now;
-          select(down ? idx + 1 : idx - 1);
+          select(e.deltaY > 0 ? idx + 1 : idx - 1);
           resetAuto();
         },
         { passive: false }
       );
 
-      // Gentle 5s auto-advance; pauses while hovering stage or when tab is hidden
-      const stageEl = document.querySelector(".stage");
+      // Gentle 5s auto-advance; pauses only while hovering copy/links or when tab is hidden
       let paused = false;
       let autoTimer = null;
 
@@ -193,8 +190,8 @@
         }, 5000);
       }
 
-      stageEl.addEventListener("pointerenter", () => { paused = true; });
-      stageEl.addEventListener("pointerleave", () => { paused = false; });
+      copyEl.addEventListener("pointerenter", () => { paused = true; });
+      copyEl.addEventListener("pointerleave", () => { paused = false; });
       document.addEventListener("visibilitychange", () => { if (!document.hidden) resetAuto(); });
       resetAuto();
     </script>
