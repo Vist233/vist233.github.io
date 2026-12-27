@@ -35,6 +35,7 @@ export const SELECTED_WORKS = [
     links: [
       { label: "Site ↗", href: "https://shopvalidator.zhangyvjing.com", external: true },
       { label: "Demo ↗", href: "https://demo.shopvalidator.zhangyvjing.com", external: true },
+      { label: "GitHub ↗", href: "https://github.com/Vist233/ShopValidator", external: true },
     ],
     image: "/assets/covers/shopvalidator-cover.png",
   },
