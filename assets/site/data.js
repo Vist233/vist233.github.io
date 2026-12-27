@@ -21,6 +21,7 @@ export const SELECTED_WORKS = [
     year: "2025–2026",
     oneLiner: "Parallel coding agents for long-horizon tasks.",
     links: [
+      { label: "Site ↗", href: "https://infinity.zhangyvjing.com/", external: true },
       { label: "GitHub ↗", href: "https://github.com/Vist233/infinity_Agents", external: true },
     ],
     image: "/assets/covers/infinity-cover.jpg",
