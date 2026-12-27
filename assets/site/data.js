@@ -49,6 +49,7 @@ export const SELECTED_WORKS = [
     links: [
       { label: "Site ↗", href: "https://tts.zhangyvjing.com/", external: true },
       { label: "GitHub ↗", href: "https://github.com/Vist233/tiny-zh-tts", external: true },
+      { label: "Hugging Face ↗", href: "https://huggingface.co/zhangyvjing/tiny-zh-tts", external: true },
     ],
     image: "/assets/covers/tiny-zh-tts-cover.png",
   },
